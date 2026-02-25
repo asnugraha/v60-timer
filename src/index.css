@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* Custom scrollbar for a consistent dark-mode aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c0a09; /* stone-950 */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #292524; /* stone-800 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #44403c; /* stone-700 */
+}
+
+@layer base {
+  html {
+    /* Prevents the grey flash when tapping buttons on mobile */
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    /* Used standard CSS to avoid @apply errors in v4 environments lacking reference contexts */
+    background-color: #0c0a09; 
+    color: #f5f5f4;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* Ensure the timer digits don't jump around as they change */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
